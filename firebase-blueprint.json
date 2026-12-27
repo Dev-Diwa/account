@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "DataEntry": {
+      "title": "DataEntry",
+      "description": "A user-submitted record stored securely in the personal database.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Full name or record title.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional contact phone number.",
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s()]*$"
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional contact email address.",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Category classification of the record.",
+          "enum": ["ทั่วไป", "ลูกค้า", "งาน", "การเงิน", "อื่นๆ"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Current workflow status of the record.",
+          "enum": ["รอดำเนินการ", "กำลังดำเนินการ", "เสร็จสิ้น"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Optional numeric value in THB (non-negative)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional additional note or details.",
+          "maxLength": 1000
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who owns this record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp."
+        }
+      },
+      "required": [
+        "fullName",
+        "phone",
+        "email",
+        "category",
+        "status",
+        "amount",
+        "note",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/entries/{entryId}": {
+      "schema": {
+        "$ref": "#/entities/DataEntry"
+      },
+      "description": "Private data entry records owned by the authenticated user."
+    }
+  }
+}

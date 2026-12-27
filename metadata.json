@@ -1,0 +1,6 @@
+{
+  "name": "ระบบบันทึกข้อมูล",
+  "description": "เว็บแอปสำหรับกรอกข้อมูล ค้นหา แก้ไข ส่งออก CSV และจัดเก็บอย่างปลอดภัยบนฐานข้อมูล",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
